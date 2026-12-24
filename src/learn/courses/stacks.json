@@ -1,0 +1,122 @@
+{
+  "id": "stacks",
+  "concept": {
+    "intro": "A stack keeps unfinished work in last-in, first-out order. Push adds to the top, peek reads the top, and pop removes it.",
+    "paragraphs": [
+      "Imagine matching nested brackets. In ([ ]), the square opener must be closed before the round opener. Keep each opener until its matching closer arrives."
+    ],
+    "questions": [
+      {
+        "prompt": "Push '(' then '['. What does peek return?",
+        "options": [
+          "[",
+          "(",
+          "An empty stack"
+        ],
+        "why": "The square bracket was added most recently."
+      }
+    ]
+  },
+  "pattern": {
+    "intro": "Use a stack for nested structures, undo history or returning to the most recent unfinished task. A queue is appropriate when the oldest item must be served first.",
+    "paragraphs": [
+      "A counter can check the depth of one kind of parenthesis. For multiple bracket types, the order matters: ([)] has equal opening and closing counts but the wrong nesting."
+    ],
+    "questions": [
+      {
+        "prompt": "Which task fits LIFO?",
+        "options": [
+          "Serve the oldest ticket",
+          "Sort names alphabetically",
+          "Undo the most recent edit"
+        ],
+        "why": "Undo reverses the most recent outstanding action."
+      },
+      {
+        "prompt": "Why can counting each type miss a mismatch?",
+        "options": [
+          "Counts can only be negative",
+          "Counts omit nesting order",
+          "Counts always require sorting"
+        ],
+        "why": "A closer must match the most recent unfinished opener."
+      }
+    ]
+  },
+  "trace": {
+    "title": "Match nested brackets",
+    "intro": "Read one symbol at a time. The top of the stack is displayed above the older entries. Try a crossing pair or an unfinished opener.",
+    "questions": [
+      {
+        "prompt": "What happens when ')' arrives after '(['?",
+        "options": [
+          "Reject: the top is '['",
+          "Remove the older '('",
+          "Clear the stack"
+        ],
+        "why": "The closer crosses a still-open inner bracket."
+      }
+    ]
+  },
+  "walkthrough": {
+    "intro": "On a closer, first make sure there is a top to peek at. Compare it with the required opener before popping. After the final character, a nonempty stack means an opener never closed.",
+    "paragraphs": [
+      "Each bracket is inspected once, and each opener is pushed and popped at most once. Time is O(n); a string of n openers needs O(n) extra space."
+    ],
+    "questions": [
+      {
+        "prompt": "Why inspect the stack after the loop?",
+        "options": [
+          "Every valid input has one opener left",
+          "The last symbol must be pushed again",
+          "Some openers may still need closers"
+        ],
+        "why": "No mismatched closer is insufficient when an opener never closes."
+      }
+    ]
+  },
+  "exercise": {
+    "title": "Undo typed characters",
+    "description": "Process letters and the backspace symbol #. Each # deletes the most recently kept character, if one exists. Return the resulting text.",
+    "example": "'ab#c' becomes 'ac'. A leading # leaves the empty buffer empty.",
+    "starter": "def type_with_undo(keys):\n    buffer = []\n    for key in keys:\n        # Push a letter or undo the latest retained one.\n        pass\n    return ''.join(buffer)"
+  },
+  "assessment": [
+    {
+      "prompt": "Which sequence is balanced?",
+      "options": [
+        "[(])",
+        "[()]",
+        ")(]["
+      ],
+      "why": "The inner round pair closes before the outer square pair."
+    },
+    {
+      "prompt": "What is the result for an empty bracket string?",
+      "options": [
+        "Balanced",
+        "Unbalanced",
+        "Undefined"
+      ],
+      "why": "There are no unmatched opening or closing brackets."
+    },
+    {
+      "prompt": "What should happen on a closer with an empty stack?",
+      "options": [
+        "Pop anyway",
+        "Ignore it",
+        "Reject immediately"
+      ],
+      "why": "There is no opener to match."
+    },
+    {
+      "prompt": "What determines peak stack size?",
+      "options": [
+        "Only the number of different bracket types",
+        "Largest number of simultaneously open brackets",
+        "The number of matched pairs at the end"
+      ],
+      "why": "Each unfinished opener occupies a slot."
+    }
+  ]
+}

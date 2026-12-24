@@ -1,0 +1,122 @@
+{
+  "id": "recursion",
+  "concept": {
+    "intro": "Imagine computing 3! by asking for 2! first. Each call has its own n. The caller waits, keeping the multiplication it still owes.",
+    "paragraphs": [
+      "Factorial uses n! = n × (n − 1)! for positive integers. Define 0! as 1. This pair of rules gives both a smaller task and a place to stop."
+    ],
+    "questions": [
+      {
+        "prompt": "What does factorial(0) return?",
+        "options": [
+          "0",
+          "1",
+          "Another call"
+        ],
+        "why": "One is the multiplicative identity."
+      }
+    ]
+  },
+  "pattern": {
+    "intro": "Use recursion when solving one smaller instance helps solve the original. In a tree, each child is itself a smaller tree.",
+    "paragraphs": [
+      "Before writing a call, name the stopping condition and a quantity that strictly decreases toward it. A missing or unreachable base case can exhaust the call stack. For a simple linear count, a loop often uses less memory."
+    ],
+    "questions": [
+      {
+        "prompt": "Which input decreases toward zero for positive n?",
+        "options": [
+          "n + 1",
+          "n",
+          "n − 1"
+        ],
+        "why": "Subtracting one eventually reaches zero."
+      },
+      {
+        "prompt": "Which task naturally branches into smaller tasks?",
+        "options": [
+          "Visiting each subtree",
+          "Reading a single variable",
+          "Comparing two integers"
+        ],
+        "why": "A subtree has the same structure as the tree."
+      }
+    ]
+  },
+  "trace": {
+    "title": "Follow the calls and returns",
+    "intro": "Follow the newest frame at the top. Notice when a caller first receives a value for child.",
+    "questions": [
+      {
+        "prompt": "When factorial(2) is waiting, what does it still owe?",
+        "options": [
+          "Return 1 immediately",
+          "Multiply the child's answer by 2",
+          "Add 2 to the child"
+        ],
+        "why": "The multiplication waits for factorial(1)."
+      }
+    ]
+  },
+  "walkthrough": {
+    "intro": "Trace factorial(3) twice. On the way down the parameters are 3, 2, 1, 0. On the way up the returned values are 1, 1, 2, 6.",
+    "paragraphs": [
+      "There are n + 1 calls and O(n) live frames at maximum depth. Counting integer multiplications as single operations gives O(n) time. In Python, large inputs can hit the recursion limit, and larger integers also cost more to multiply."
+    ],
+    "questions": [
+      {
+        "prompt": "Which frame finishes first for factorial(3)?",
+        "options": [
+          "factorial(0)",
+          "factorial(2)",
+          "factorial(3)"
+        ],
+        "why": "The deepest call returns before its caller."
+      }
+    ]
+  },
+  "exercise": {
+    "title": "Sum at alternating positions",
+    "description": "Return the sum at indices 0, 2, 4 and so on. Use a helper that recurses by index. Lists contain at most 30 signed integers.",
+    "example": "[4, 9, −2, 7, 3] gives 4 + (−2) + 3 = 5.",
+    "starter": "def alternate_sum(values):\n    def visit(i):\n        # Decide when there are no selected positions left.\n        pass\n    return visit(0)"
+  },
+  "assessment": [
+    {
+      "prompt": "What happens if the argument never changes and the base case is false?",
+      "options": [
+        "The result is cached automatically",
+        "The next call returns zero",
+        "Calls accumulate until the runtime limit"
+      ],
+      "why": "Every unfinished call requires another frame."
+    },
+    {
+      "prompt": "Why keep each frame's n?",
+      "options": [
+        "Every call shares one n",
+        "It is needed after the child returns",
+        "It stores the result of every past call"
+      ],
+      "why": "Each caller resumes with its own parameter."
+    },
+    {
+      "prompt": "Which implementation of a simple countdown can use constant extra space?",
+      "options": [
+        "A loop with one counter",
+        "Saving all frames",
+        "Saving every previous value"
+      ],
+      "why": "A loop can overwrite the counter."
+    },
+    {
+      "prompt": "A recursive sum of an empty suffix should return what?",
+      "options": [
+        "1",
+        "The last element",
+        "0"
+      ],
+      "why": "Zero is the identity for addition."
+    }
+  ]
+}

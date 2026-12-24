@@ -1,0 +1,40 @@
+{
+  "function": "matching_pairs",
+  "cases": [
+    {
+      "args": [
+        "ABA"
+      ],
+      "expected": 1,
+      "feedback": "A match does not need to be adjacent."
+    },
+    {
+      "args": [
+        "AAA"
+      ],
+      "expected": 3,
+      "feedback": "Each earlier equal label makes one new pair."
+    },
+    {
+      "args": [
+        ""
+      ],
+      "expected": 0,
+      "feedback": "No positions means no pairs."
+    },
+    {
+      "args": [
+        "AbBa"
+      ],
+      "expected": 0,
+      "feedback": "Compare labels with their original case."
+    },
+    {
+      "args": [
+        "aabba"
+      ],
+      "expected": 4,
+      "feedback": "Count every distinct pair of positions once."
+    }
+  ]
+}

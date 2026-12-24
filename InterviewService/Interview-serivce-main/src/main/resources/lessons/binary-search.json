@@ -1,0 +1,60 @@
+{
+  "function": "insertion_index",
+  "cases": [
+    {
+      "args": [
+        [
+          1,
+          3,
+          3,
+          7
+        ],
+        3
+      ],
+      "expected": 1,
+      "feedback": "Look for the first possible index among equal values."
+    },
+    {
+      "args": [
+        [],
+        5
+      ],
+      "expected": 0,
+      "feedback": "Consider the boundary of an empty list."
+    },
+    {
+      "args": [
+        [
+          2,
+          4
+        ],
+        1
+      ],
+      "expected": 0,
+      "feedback": "Insertion may precede the first value."
+    },
+    {
+      "args": [
+        [
+          2,
+          4
+        ],
+        5
+      ],
+      "expected": 2,
+      "feedback": "The boundary may be one past the final index."
+    },
+    {
+      "args": [
+        [
+          -3,
+          0,
+          7
+        ],
+        2
+      ],
+      "expected": 2,
+      "feedback": "Keep tracking the boundary even when there is no equal value."
+    }
+  ]
+}

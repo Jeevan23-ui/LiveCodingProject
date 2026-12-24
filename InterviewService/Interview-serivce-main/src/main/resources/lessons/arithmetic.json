@@ -1,0 +1,40 @@
+{
+  "function": "zero_digits",
+  "cases": [
+    {
+      "args": [
+        0
+      ],
+      "expected": 1,
+      "feedback": "Zero itself has one decimal digit."
+    },
+    {
+      "args": [
+        -1002
+      ],
+      "expected": 2,
+      "feedback": "Process the magnitude of a signed integer."
+    },
+    {
+      "args": [
+        30
+      ],
+      "expected": 1,
+      "feedback": "Inspect the units digit before discarding it."
+    },
+    {
+      "args": [
+        777
+      ],
+      "expected": 0,
+      "feedback": "Only zero digits contribute."
+    },
+    {
+      "args": [
+        10000
+      ],
+      "expected": 4,
+      "feedback": "Inspect each digit even after several zero remainders."
+    }
+  ]
+}

@@ -1,0 +1,122 @@
+{
+  "id": "arithmetic",
+  "concept": {
+    "intro": "In base ten, place value determines what a digit contributes. For 407, dividing by 10 leaves quotient 40 and remainder 7.",
+    "paragraphs": [
+      "Start with integer division and remainders. Read digits from the right: n % 10 gets the units digit and n // 10 removes it. Keep a separate sum so removing a digit does not lose its contribution."
+    ],
+    "questions": [
+      {
+        "prompt": "What is 407 % 10?",
+        "options": [
+          "7",
+          "40",
+          "4"
+        ],
+        "why": "A remainder modulo ten lies between zero and nine."
+      }
+    ]
+  },
+  "pattern": {
+    "intro": "Use this pattern for digit sums, checksums and other tasks that inspect individual digits without turning the number into text.",
+    "paragraphs": [
+      "Work on the absolute value when the sign is irrelevant. Python floors negative quotients: repeated floor division on −1 leaves −1. A zero input has one digit, even though its digit sum is zero."
+    ],
+    "questions": [
+      {
+        "prompt": "Which operation removes the units digit of 803?",
+        "options": [
+          "803 % 10",
+          "803 / 100",
+          "803 // 10"
+        ],
+        "why": "Integer division gives the whole quotient 80."
+      },
+      {
+        "prompt": "Why use abs before peeling digits?",
+        "options": [
+          "Every negative number has zero digits",
+          "The digit sequence is independent of the sign",
+          "Remainders are always negative"
+        ],
+        "why": "The magnitude decreases toward zero using integer division."
+      }
+    ]
+  },
+  "trace": {
+    "title": "Peel off decimal digits",
+    "intro": "Watch the quotient shrink while each remainder contributes to the sum. Try a multiple of ten or a negative number.",
+    "questions": [
+      {
+        "prompt": "After removing the 7 from 407, which digit is next?",
+        "options": [
+          "0",
+          "4",
+          "7"
+        ],
+        "why": "The remaining number is 40 and its remainder modulo ten is zero."
+      }
+    ]
+  },
+  "walkthrough": {
+    "intro": "The invariant is that total contains the sum of all digits already removed. Dividing the remaining magnitude by ten discards exactly the digit just added.",
+    "paragraphs": [
+      "For d decimal digits the loop takes O(d) arithmetic steps and a constant number of integer variables. The original argument is preserved."
+    ],
+    "questions": [
+      {
+        "prompt": "What does the sum routine return for 0?",
+        "options": [
+          "1",
+          "10",
+          "0"
+        ],
+        "why": "The initial sum is zero; there is no nonzero contribution."
+      }
+    ]
+  },
+  "exercise": {
+    "title": "Count zero digits",
+    "description": "Return the number of zero digits in the decimal magnitude of an integer. Treat the number 0 as one zero digit.",
+    "example": "−1002 returns 2. The number 30 returns 1.",
+    "starter": "def zero_digits(number):\n    remaining = abs(number)\n    zeros = 0\n    # Handle zero itself, then inspect each units digit.\n    return zeros"
+  },
+  "assessment": [
+    {
+      "prompt": "What is the digit sum of −209?",
+      "options": [
+        "−11",
+        "11",
+        "2"
+      ],
+      "why": "The magnitude is 209; add 2, 0 and 9."
+    },
+    {
+      "prompt": "How many removals reduce 1000 to zero?",
+      "options": [
+        "4",
+        "3",
+        "1000"
+      ],
+      "why": "The successive quotients are 100, 10, 1 and 0."
+    },
+    {
+      "prompt": "Which input needs a special case when counting digits?",
+      "options": [
+        "Every even number",
+        "Every multiple of ten",
+        "0"
+      ],
+      "why": "A while-n loop runs zero times for the one-digit number zero."
+    },
+    {
+      "prompt": "Which quantity controls the number of steps?",
+      "options": [
+        "Numeric value itself",
+        "Number of decimal digits",
+        "Sum of the digits"
+      ],
+      "why": "Each iteration removes one decimal position."
+    }
+  ]
+}

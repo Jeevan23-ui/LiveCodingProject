@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 160 100" fill="none">
+  <defs>
+    <linearGradient id="metal"><stop stop-color="#735292"/><stop offset=".35" stop-color="#d7beee"/><stop offset="1" stop-color="#8056a5"/></linearGradient>
+    <linearGradient id="grille" x2=".85" y2="1"><stop stop-color="#eee0ff"/><stop offset=".5" stop-color="#bc95e4"/><stop offset="1" stop-color="#8153ab"/></linearGradient>
+  </defs>
+  <ellipse cx="80" cy="91" rx="39" ry="5" fill="#664680" opacity=".14"/>
+  <ellipse cx="78" cy="86" rx="24" ry="7" fill="#66457e"/>
+  <ellipse cx="78" cy="83" rx="24" ry="6" fill="url(#metal)"/>
+  <rect x="74" y="61" width="8" height="22" rx="3" fill="url(#metal)"/>
+  <g transform="rotate(14 79 40)">
+    <rect x="62" y="6" width="34" height="50" rx="17" fill="url(#grille)" stroke="#8256a4"/>
+    <path d="M69 19h20m-22 5h24m-24 5h24m-23 5h22" stroke="#65427f" stroke-width="2.5" stroke-linecap="round"/>
+    <path d="M55 36v4a24 24 0 0 0 48 0v-4" stroke="#714b91" stroke-width="7" stroke-linecap="round"/>
+    <path d="M55 36v4a24 24 0 0 0 48 0" stroke="#c19cdd" stroke-width="3" stroke-linecap="round"/>
+  </g>
+</svg>

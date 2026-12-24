@@ -1,0 +1,71 @@
+{
+  "function": "qualifying_windows",
+  "cases": [
+    {
+      "args": [
+        [
+          2,
+          -1,
+          4,
+          0
+        ],
+        2,
+        3
+      ],
+      "expected": 2,
+      "feedback": "Evaluate every complete window including the first."
+    },
+    {
+      "args": [
+        [
+          -4,
+          -2
+        ],
+        1,
+        -3
+      ],
+      "expected": 1,
+      "feedback": "Keep signed values in the running sum."
+    },
+    {
+      "args": [
+        [
+          1,
+          1,
+          1
+        ],
+        3,
+        3
+      ],
+      "expected": 1,
+      "feedback": "A full-length window is one possible window."
+    },
+    {
+      "args": [
+        [
+          0,
+          0,
+          0
+        ],
+        1,
+        0
+      ],
+      "expected": 3,
+      "feedback": "Equality qualifies, and equal windows at different positions count separately."
+    },
+    {
+      "args": [
+        [
+          2,
+          5,
+          5,
+          2
+        ],
+        2,
+        9
+      ],
+      "expected": 1,
+      "feedback": "Remove exactly the outgoing element at each slide."
+    }
+  ]
+}

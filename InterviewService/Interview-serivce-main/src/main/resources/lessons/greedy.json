@@ -1,0 +1,88 @@
+{
+  "function": "minimum_removals",
+  "cases": [
+    {
+      "args": [
+        []
+      ],
+      "expected": 0,
+      "feedback": "An empty schedule needs no removals."
+    },
+    {
+      "args": [
+        [
+          [
+            1,
+            2
+          ],
+          [
+            2,
+            3
+          ]
+        ]
+      ],
+      "expected": 0,
+      "feedback": "Touching endpoints can share a room."
+    },
+    {
+      "args": [
+        [
+          [
+            0,
+            6
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            3,
+            5
+          ]
+        ]
+      ],
+      "expected": 1,
+      "feedback": "Consider the order of finish times."
+    },
+    {
+      "args": [
+        [
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            3
+          ],
+          [
+            1,
+            3
+          ]
+        ]
+      ],
+      "expected": 2,
+      "feedback": "Only one identical booking fits."
+    },
+    {
+      "args": [
+        [
+          [
+            -5,
+            -3
+          ],
+          [
+            -4,
+            0
+          ],
+          [
+            0,
+            1
+          ]
+        ]
+      ],
+      "expected": 1,
+      "feedback": "Starts can precede zero."
+    }
+  ]
+}

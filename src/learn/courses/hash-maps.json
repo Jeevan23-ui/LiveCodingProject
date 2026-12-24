@@ -1,0 +1,122 @@
+{
+  "id": "hash-maps",
+  "concept": {
+    "intro": "A map associates a key with a value. In a frequency table, the key is the letter and its value is the number of visits so far.",
+    "paragraphs": [
+      "Build on set membership by remembering a number for each member. Reading ABBA creates A:1, creates B:1, updates B to 2 and finally updates A to 2. Reusing a key replaces its value."
+    ],
+    "questions": [
+      {
+        "prompt": "In the entry B:3, what does 3 represent?",
+        "options": [
+          "The index of B",
+          "A hash bucket number",
+          "Visits to B so far"
+        ],
+        "why": "The key identifies the letter and the stored value counts its visits."
+      }
+    ]
+  },
+  "pattern": {
+    "intro": "Use a map when the next step depends on information about one particular key. A lookup can retrieve its count without scanning a list of previously seen letters.",
+    "paragraphs": [
+      "A hash function directs lookup toward a bucket. Equality distinguishes keys that share a hash. Lookup is O(1) on average with suitable hashing; collisions can increase the work. Python dictionary keys must be hashable."
+    ],
+    "questions": [
+      {
+        "prompt": "Which structure suits total spending per customer?",
+        "options": [
+          "A set of customer IDs alone",
+          "A map from customer to total",
+          "One total shared by all customers"
+        ],
+        "why": "Each customer needs an independently updated number."
+      },
+      {
+        "prompt": "Why use a default of zero?",
+        "options": [
+          "An unseen letter has no earlier occurrences",
+          "Every stored letter has zero occurrences",
+          "It clears the map"
+        ],
+        "why": "The default handles a missing key without overwriting existing counts."
+      }
+    ]
+  },
+  "trace": {
+    "title": "Build a frequency table",
+    "intro": "Watch the lookup before each write. A missing key supplies a zero starting count; an existing key supplies its stored count.",
+    "questions": [
+      {
+        "prompt": "After scanning ABB, what changes on reading A?",
+        "options": [
+          "A and B both become 2 because of this write",
+          "A is inserted as a second separate key",
+          "A changes from 1 to 2"
+        ],
+        "why": "Only the entry for the current letter is updated."
+      }
+    ]
+  },
+  "walkthrough": {
+    "intro": "get(ch, 0) reads the current count with a default for an unseen key. Writing back the old count plus one updates the table. The demo treats uppercase and lowercase letters as distinct.",
+    "paragraphs": [
+      "For n characters and u different keys, expected time is O(n) and dictionary space is O(u). Recounting each letter by scanning the entire string again could take O(n²)."
+    ],
+    "questions": [
+      {
+        "prompt": "What does the table contain after Aa?",
+        "options": [
+          "One key with count 2",
+          "Two keys with count 1 each",
+          "Only lowercase a"
+        ],
+        "why": "The code uses the original character as a case-sensitive key."
+      }
+    ]
+  },
+  "exercise": {
+    "title": "Count matching pairs of labels",
+    "description": "Count unordered pairs of distinct positions carrying the same label. When reading a label, each earlier copy makes one new pair.",
+    "example": "'ABA' has one pair. 'AAA' has three pairs.",
+    "starter": "def matching_pairs(text):\n    counts = {}\n    pairs = 0\n    for ch in text:\n        previous = counts.get(ch, 0)\n        # Count new pairs before recording this visit.\n        counts[ch] = previous + 1\n    return pairs"
+  },
+  "assessment": [
+    {
+      "prompt": "Why is lookup often faster than scanning all entries?",
+      "options": [
+        "A hash narrows the search for an equal key",
+        "All entries are sorted",
+        "Keys never collide"
+      ],
+      "why": "Hashing directs lookup; equality checks resolve possible collisions."
+    },
+    {
+      "prompt": "How many entries does a frequency map have for BANANA?",
+      "options": [
+        "6",
+        "2",
+        "3"
+      ],
+      "why": "B, A and N are the distinct keys."
+    },
+    {
+      "prompt": "What would counts[ch] = 1 on every visit lose?",
+      "options": [
+        "Every key",
+        "Counts beyond the first occurrence",
+        "The length of the input"
+      ],
+      "why": "Overwriting with one never accumulates repeats."
+    },
+    {
+      "prompt": "What does O(u) map space measure?",
+      "options": [
+        "The number of distinct keys stored",
+        "The largest count",
+        "The number of loop iterations"
+      ],
+      "why": "One entry is needed per unique key."
+    }
+  ]
+}

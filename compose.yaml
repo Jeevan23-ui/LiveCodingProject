@@ -1,0 +1,87 @@
+name: placement-portal
+x-java-env: &java-env
+  DB_USERNAME: portal
+  DB_PASSWORD: ${PORTAL_DB_PASSWORD:?Run setup-docker.ps1 first}
+  JWT_SECRET: ${PORTAL_JWT_SECRET:?Run setup-docker.ps1 first}
+
+services:
+  mysql:
+    image: mysql:8.0
+    environment:
+      MYSQL_RANDOM_ROOT_PASSWORD: "yes"
+      MYSQL_DATABASE: studentdb
+      MYSQL_USER: portal
+      MYSQL_PASSWORD: ${PORTAL_DB_PASSWORD}
+    volumes:
+      - mysql-data:/var/lib/mysql
+      - ./docker/init.sql:/docker-entrypoint-initdb.d/01-interview.sql:ro
+    healthcheck:
+      test: ["CMD-SHELL", "MYSQL_PWD=\"$$MYSQL_PASSWORD\" mysql --protocol=tcp -h127.0.0.1 -uportal interviewdb -e 'SELECT 1' >/dev/null"]
+      interval: 5s
+      timeout: 5s
+      retries: 40
+
+  user-service:
+    build:
+      context: .
+      target: java
+      args: { MODULE: UserService }
+    depends_on:
+      mysql: { condition: service_healthy }
+    environment:
+      <<: *java-env
+      DB_URL: jdbc:mysql://mysql:3306/studentdb?allowPublicKeyRetrieval=true&useSSL=false
+      LESSON_INTERVIEW_URL: http://interview-service:8081
+      RESUME_UPLOAD_DIR: /data/resumes
+    volumes: [resumes:/data/resumes]
+    healthcheck:
+      test: ["CMD", "bash", "-ec", "exec 3<>/dev/tcp/127.0.0.1/8080; printf 'GET /api/user/profile HTTP/1.0\\r\\nHost: localhost\\r\\n\\r\\n' >&3; head -1 <&3 | grep -Eq ' 40[13] '"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+  interview-service:
+    build:
+      context: .
+      target: java
+      args: { MODULE: InterviewService/Interview-serivce-main }
+    depends_on:
+      mysql: { condition: service_healthy }
+    environment:
+      <<: *java-env
+      DB_URL: jdbc:mysql://mysql:3306/interviewdb?allowPublicKeyRetrieval=true&useSSL=false
+      DEMO_DATA_ENABLED: "true"
+      JUDGE0_URL: ${JUDGE0_URL:-https://ce.judge0.com}
+    healthcheck:
+      test: ["CMD", "bash", "-ec", "exec 3<>/dev/tcp/127.0.0.1/8081; printf 'GET /api/problems HTTP/1.0\\r\\nHost: localhost\\r\\n\\r\\n' >&3; head -1 <&3 | grep -Eq ' 40[13] '"]
+      interval: 5s
+      timeout: 5s
+      retries: 30
+
+  prep-service:
+    build: { context: ., target: prep }
+    env_file: ./backend/.env
+    environment:
+      JWT_SECRET: ${PORTAL_JWT_SECRET}
+      HF_HOME: /data/models
+    volumes:
+      - prep-index:/app/chroma_db
+      - model-cache:/data/models
+    healthcheck:
+      test: ["CMD", "python", "-c", "import urllib.request; urllib.request.urlopen('http://127.0.0.1:8082/health', timeout=5)"]
+      interval: 15s
+      start_period: 5m
+      retries: 8
+
+  web:
+    build: { context: ., target: web }
+    depends_on:
+      user-service: { condition: service_healthy }
+      interview-service: { condition: service_healthy }
+    ports: ["127.0.0.1:${PORTAL_PORT:-3000}:80"]
+
+volumes:
+  mysql-data:
+  resumes:
+  prep-index:
+  model-cache:

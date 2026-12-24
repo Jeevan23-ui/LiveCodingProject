@@ -1,0 +1,405 @@
+{
+    "reverse string": {
+        "beginner": "Strings, positions and loops",
+        "techniques": {
+            "primary": "Iteration",
+            "secondary": [
+                "Strings"
+            ],
+            "prerequisites": [
+                "String indexing",
+                "Loops"
+            ]
+        }
+    },
+    "count vowels": {
+        "beginner": "Letters, conditions and counting",
+        "techniques": {
+            "primary": "Counting",
+            "secondary": [
+                "Strings"
+            ],
+            "prerequisites": [
+                "Character comparison",
+                "Loops"
+            ]
+        }
+    },
+    "factorial": {
+        "beginner": "Loops and multiplication",
+        "intermediate": "Function calls and base cases",
+        "techniques": {
+            "primary": "Recursion",
+            "secondary": [
+                "Iteration"
+            ],
+            "prerequisites": [
+                "Multiplication",
+                "Base cases"
+            ]
+        }
+    },
+    "fibonacci number": {
+        "beginner": "Loops and updating two variables",
+        "intermediate": "Functions and tracing repeated work",
+        "techniques": {
+            "primary": "Dynamic programming",
+            "secondary": [
+                "Iteration"
+            ],
+            "prerequisites": [
+                "Recurrences",
+                "Base cases"
+            ]
+        }
+    },
+    "two sum": {
+        "intermediate": "Array positions and key-value lookups",
+        "techniques": {
+            "primary": "Hash map",
+            "secondary": [
+                "Arrays"
+            ],
+            "prerequisites": [
+                "Array indices",
+                "Complement lookup"
+            ]
+        }
+    },
+    "climbing stairs": {
+        "intermediate": "Counting small examples and combining earlier results",
+        "advanced": "Recurrences, time complexity and space complexity",
+        "techniques": {
+            "primary": "Dynamic programming",
+            "secondary": [
+                "Recursion"
+            ],
+            "prerequisites": [
+                "Recurrences",
+                "Base cases"
+            ]
+        }
+    },
+    "palindrome check": {
+        "beginner": "Strings and positions",
+        "techniques": {
+            "primary": "Two pointers",
+            "secondary": [
+                "Strings"
+            ],
+            "prerequisites": [
+                "String indexing",
+                "Comparison"
+            ]
+        }
+    },
+    "reverse digits": {
+        "beginner": "Whole-number division and remainders",
+        "techniques": {
+            "primary": "Arithmetic",
+            "secondary": [
+                "Iteration"
+            ],
+            "prerequisites": [
+                "Division",
+                "Remainders"
+            ]
+        }
+    },
+    "largest array value": {
+        "beginner": "Comparisons and loops",
+        "techniques": {
+            "primary": "Linear scan",
+            "secondary": [
+                "Arrays"
+            ],
+            "prerequisites": [
+                "Comparison",
+                "Loops"
+            ]
+        }
+    },
+    "count even values": {
+        "beginner": "Remainders and counting",
+        "techniques": {
+            "primary": "Counting",
+            "secondary": [
+                "Arrays"
+            ],
+            "prerequisites": [
+                "Remainders",
+                "Loops"
+            ]
+        }
+    },
+    "digit sum": {
+        "beginner": "Whole-number division and running totals",
+        "techniques": {
+            "primary": "Arithmetic",
+            "secondary": [
+                "Iteration"
+            ],
+            "prerequisites": [
+                "Division",
+                "Remainders"
+            ]
+        }
+    },
+    "first unique letter": {
+        "intermediate": "Counting occurrences and tracking positions",
+        "techniques": {
+            "primary": "Hash map",
+            "secondary": [
+                "Counting",
+                "Strings"
+            ],
+            "prerequisites": [
+                "Frequency counting",
+                "Indices"
+            ]
+        }
+    },
+    "distinct values in sorted order": {
+        "intermediate": "Sorted arrays and comparing neighbors",
+        "techniques": {
+            "primary": "Two pointers",
+            "secondary": [
+                "Arrays"
+            ],
+            "prerequisites": [
+                "Sorted order",
+                "Comparison"
+            ]
+        }
+    },
+    "balanced brackets": {
+        "intermediate": "Matching pairs and a stack",
+        "techniques": {
+            "primary": "Stack",
+            "secondary": [
+                "Strings"
+            ],
+            "prerequisites": [
+                "Matching pairs",
+                "Last-in-first-out"
+            ]
+        }
+    },
+    "longest binary run": {
+        "intermediate": "Contiguous segments and sliding windows",
+        "techniques": {
+            "primary": "Sliding window",
+            "secondary": [
+                "Two pointers",
+                "Arrays"
+            ],
+            "prerequisites": [
+                "Contiguous segments",
+                "Counting"
+            ]
+        }
+    },
+    "integer square root": {
+        "intermediate": "Binary search and integer comparisons",
+        "techniques": {
+            "primary": "Binary search",
+            "secondary": [
+                "Math"
+            ],
+            "prerequisites": [
+                "Sorted search space",
+                "Integer arithmetic"
+            ]
+        }
+    },
+    "smallest sorted square": {
+        "intermediate": "Binary search and sorted arrays",
+        "techniques": {
+            "primary": "Binary search",
+            "secondary": [
+                "Arrays"
+            ],
+            "prerequisites": [
+                "Sorted order",
+                "Absolute value"
+            ]
+        }
+    },
+    "best contiguous score": {
+        "advanced": "Running sums and maintaining an invariant",
+        "techniques": {
+            "primary": "Dynamic programming",
+            "secondary": [
+                "Prefix sum",
+                "Arrays"
+            ],
+            "prerequisites": [
+                "Contiguous segments",
+                "Running totals"
+            ]
+        }
+    },
+    "nonadjacent rewards": {
+        "advanced": "Recurrences and reasoning about neighboring choices",
+        "techniques": {
+            "primary": "Dynamic programming",
+            "secondary": [
+                "Arrays"
+            ],
+            "prerequisites": [
+                "Recurrences",
+                "Neighboring choices"
+            ]
+        }
+    },
+    "largest skyline rectangle": {
+        "advanced": "Monotonic stacks and exclusive boundaries",
+        "techniques": {
+            "primary": "Monotonic stack",
+            "secondary": [
+                "Arrays"
+            ],
+            "prerequisites": [
+                "Stack",
+                "Rectangle area"
+            ]
+        }
+    },
+    "missing number": {
+        "techniques": {
+            "primary": "Arithmetic",
+            "secondary": [
+                "Arrays"
+            ],
+            "prerequisites": [
+                "Integer sums",
+                "Distinct values"
+            ]
+        },
+        "beginner": "Arrays, sums and counting"
+    },
+    "contains duplicate": {
+        "techniques": {
+            "primary": "Hash set",
+            "secondary": [
+                "Arrays"
+            ],
+            "prerequisites": [
+                "Membership tests",
+                "Loops"
+            ]
+        },
+        "beginner": "Arrays and comparing values",
+        "intermediate": "Set membership"
+    },
+    "majority element": {
+        "techniques": {
+            "primary": "Boyer-Moore voting",
+            "secondary": [
+                "Arrays",
+                "Greedy"
+            ],
+            "prerequisites": [
+                "Counting",
+                "Majority definition"
+            ]
+        },
+        "beginner": "Counting occurrences",
+        "intermediate": "Majority and cancellation"
+    },
+    "maximum single trade profit": {
+        "techniques": {
+            "primary": "Greedy",
+            "secondary": [
+                "Arrays",
+                "Linear scan"
+            ],
+            "prerequisites": [
+                "Running minimum",
+                "Difference"
+            ]
+        },
+        "beginner": "Arrays, comparisons and differences"
+    },
+    "longest distinct substring": {
+        "techniques": {
+            "primary": "Sliding window",
+            "secondary": [
+                "Hash map",
+                "Strings"
+            ],
+            "prerequisites": [
+                "Indices",
+                "Membership tests"
+            ]
+        },
+        "intermediate": "String positions and sliding windows"
+    },
+    "count zero sum subarrays": {
+        "techniques": {
+            "primary": "Prefix sum",
+            "secondary": [
+                "Hash map",
+                "Arrays"
+            ],
+            "prerequisites": [
+                "Running totals",
+                "Frequency counting"
+            ]
+        },
+        "intermediate": "Running totals and frequency maps"
+    },
+    "minimum jumps": {
+        "techniques": {
+            "primary": "Greedy",
+            "secondary": [
+                "Arrays"
+            ],
+            "prerequisites": [
+                "Reachability",
+                "Intervals"
+            ]
+        },
+        "intermediate": "Array indices and reachability"
+    },
+    "trapped rain water": {
+        "techniques": {
+            "primary": "Two pointers",
+            "secondary": [
+                "Arrays"
+            ],
+            "prerequisites": [
+                "Running maximum",
+                "Boundary heights"
+            ]
+        },
+        "advanced": "Running maximums and two pointers"
+    },
+    "longest increasing subsequence": {
+        "techniques": {
+            "primary": "Dynamic programming",
+            "secondary": [
+                "Binary search",
+                "Arrays"
+            ],
+            "prerequisites": [
+                "Subsequences",
+                "Sorted insertion"
+            ]
+        },
+        "advanced": "Subsequences and binary search"
+    },
+    "maximum product subarray": {
+        "techniques": {
+            "primary": "Dynamic programming",
+            "secondary": [
+                "Arrays"
+            ],
+            "prerequisites": [
+                "Negative multiplication",
+                "Contiguous segments"
+            ]
+        },
+        "advanced": "Running extrema and signs"
+    }
+}

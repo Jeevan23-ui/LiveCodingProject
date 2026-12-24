@@ -1,0 +1,55 @@
+{
+  "function": "alternate_sum",
+  "cases": [
+    {
+      "args": [
+        []
+      ],
+      "expected": 0,
+      "feedback": "Start with the empty-list base case."
+    },
+    {
+      "args": [
+        [
+          5
+        ]
+      ],
+      "expected": 5,
+      "feedback": "Keep the first position."
+    },
+    {
+      "args": [
+        [
+          2,
+          9
+        ]
+      ],
+      "expected": 2,
+      "feedback": "The index can reach or pass the end."
+    },
+    {
+      "args": [
+        [
+          4,
+          9,
+          -2,
+          7,
+          3
+        ]
+      ],
+      "expected": 5,
+      "feedback": "Advance two positions per call."
+    },
+    {
+      "args": [
+        [
+          -4,
+          8,
+          -3
+        ]
+      ],
+      "expected": -7,
+      "feedback": "Preserve signed values."
+    }
+  ]
+}

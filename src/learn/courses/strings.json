@@ -1,0 +1,122 @@
+{
+  "id": "strings",
+  "concept": {
+    "intro": "A string is an ordered sequence of characters. An index names a position, so repeated letters still have different indices.",
+    "paragraphs": [
+      "Use a loop and character comparisons to build new text. To mask vowels in Tea, copy T, replace e, then replace a. The intermediate outputs are T, T* and T**."
+    ],
+    "questions": [
+      {
+        "prompt": "In the string 'see', where is the final e?",
+        "options": [
+          "Index 1",
+          "Index 3",
+          "Index 2"
+        ],
+        "why": "Zero-based positions are 0, 1 and 2."
+      }
+    ]
+  },
+  "pattern": {
+    "intro": "A character-by-character transformation works when the rule tells you what to emit for each input character.",
+    "paragraphs": [
+      "Here the rule uses English vowels and ignores case only for the comparison. Preserve the original spelling of every character you copy. More complex writing systems can require different rules for what counts as one visible character."
+    ],
+    "questions": [
+      {
+        "prompt": "Why compare ch.lower() with the vowel list?",
+        "options": [
+          "To lowercase the entire output",
+          "To treat E and e alike",
+          "To change the original string"
+        ],
+        "why": "The normalized character is used only in the comparison."
+      },
+      {
+        "prompt": "Which task needs more context than the current character?",
+        "options": [
+          "Replacing only the second of two consecutive spaces",
+          "Masking every vowel",
+          "Copying each letter twice"
+        ],
+        "why": "To recognize consecutive spaces you must remember the preceding character."
+      }
+    ]
+  },
+  "trace": {
+    "title": "Transform a character at a time",
+    "intro": "Follow the highlighted character and the output built so far. A space is shown as ␣ in the indexed input.",
+    "questions": [
+      {
+        "prompt": "After processing just the first two letters of Tea, what has been produced?",
+        "options": [
+          "T**",
+          "Te",
+          "T*"
+        ],
+        "why": "T is copied and e is masked. The last letter has not been visited."
+      }
+    ]
+  },
+  "walkthrough": {
+    "intro": "The Python code collects pieces, then joins them once. A string is immutable: assigning to text[i] would fail.",
+    "paragraphs": [
+      "The vowel alphabet has fixed size, so each test costs constant time. The scan and join cost O(n) time with O(n) storage for the output pieces."
+    ],
+    "questions": [
+      {
+        "prompt": "What does joining an empty list of pieces produce?",
+        "options": [
+          "A single space",
+          "The empty string",
+          "An exception"
+        ],
+        "why": "Joining zero pieces adds no characters."
+      }
+    ]
+  },
+  "exercise": {
+    "title": "Compact runs of spaces",
+    "description": "Return the text with every nonempty run of ASCII spaces replaced by one space. Preserve letter case and one leading or trailing space if present.",
+    "example": "'  a   B ' becomes ' a B '. Empty input returns ''.",
+    "starter": "def compact_spaces(text):\n    pieces = []\n    for ch in text:\n        # Decide whether the previous output already ends in a space.\n        pass\n    return ''.join(pieces)"
+  },
+  "assessment": [
+    {
+      "prompt": "What output does the mask produce for 'sky'?",
+      "options": [
+        "sky",
+        "***",
+        "sk*"
+      ],
+      "why": "This rule treats a, e, i, o and u as vowels."
+    },
+    {
+      "prompt": "Why collect pieces before joining?",
+      "options": [
+        "To sort the characters",
+        "To remove all duplicates",
+        "To construct the final string once"
+      ],
+      "why": "Repeated copying of growing strings can be costly."
+    },
+    {
+      "prompt": "What does masking 'Aa' produce?",
+      "options": [
+        "*a",
+        "**",
+        "Aa"
+      ],
+      "why": "Each character is tested independently after case normalization."
+    },
+    {
+      "prompt": "Which property is preserved by replacing each vowel with one marker?",
+      "options": [
+        "Length",
+        "Number of distinct characters",
+        "Alphabetical order"
+      ],
+      "why": "Each input position emits exactly one character."
+    }
+  ]
+}

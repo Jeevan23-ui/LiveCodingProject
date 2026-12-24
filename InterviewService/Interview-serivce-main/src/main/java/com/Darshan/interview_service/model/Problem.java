@@ -1,0 +1,91 @@
+package com.Darshan.interview_service.model;
+
+import jakarta.persistence.*;
+import lombok.*;
+import com.fasterxml.jackson.annotation.JsonIgnore;
+
+@Entity
+@Table(name = "problems")
+@Getter @Setter @NoArgsConstructor @AllArgsConstructor
+public class Problem {
+
+    @Id
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
+    private Long id;
+
+    @Column(nullable = false)
+    private String title;
+
+    @Column(columnDefinition = "TEXT")
+    private String functionSignature; // e.g. "def two_sum(nums, target):"
+
+    @Column(columnDefinition = "TEXT")
+    @JsonIgnore
+    private String driverCode; // hidden — reads stdin, calls the function, prints result
+
+    @Column(columnDefinition = "TEXT")
+    private String description;
+
+    private String difficulty; // "EASY", "MEDIUM", "HARD"
+
+    private String topic; // "Arrays", "DP", "Graphs", "Recursion" etc.
+
+    @Column(columnDefinition = "TEXT")
+    private String sampleInput;
+
+    @Column(columnDefinition = "TEXT")
+    private String sampleOutput;
+
+    @Column(columnDefinition = "TEXT")
+    private String starterCodeJava;
+
+    @Column(columnDefinition = "TEXT")
+    @JsonIgnore
+    private String driverPrefixJava;
+
+    @Column(columnDefinition = "TEXT")
+    @JsonIgnore
+    private String driverSuffixJava;
+
+
+    @Column(columnDefinition = "TEXT")
+    private String starterCodeCpp;
+
+    @Column(columnDefinition = "TEXT")
+    @JsonIgnore
+    private String driverPrefixCpp;
+
+    @Column(columnDefinition = "TEXT")
+    @JsonIgnore
+    private String driverSuffixCpp;
+
+    @Column(columnDefinition = "TEXT")
+    @JsonIgnore
+    private String referenceSolutionPython;
+
+    @Column(columnDefinition = "TEXT")
+    @JsonIgnore
+    private String referenceSolutionJava;
+
+    @Column(columnDefinition = "TEXT")
+    @JsonIgnore
+    private String referenceSolutionCpp;
+
+    @Column(columnDefinition = "TEXT")
+    @JsonIgnore
+    private String editorial;   // approach, proof, complexity, edge cases
+
+    @Column(columnDefinition = "TEXT")
+    @JsonIgnore
+    private String hints;
+
+    public String solutionFor(String lang) {
+        if (lang == null) return null;
+        return switch (lang.toLowerCase()) {
+            case "python" -> referenceSolutionPython;
+            case "java"   -> referenceSolutionJava;
+            case "cpp", "c++" -> referenceSolutionCpp;
+            default -> null;
+        };
+    }// optional curated hints
+}

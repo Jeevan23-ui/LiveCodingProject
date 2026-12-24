@@ -1,0 +1,122 @@
+{
+  "id": "hash-sets",
+  "concept": {
+    "intro": "A set answers a yes-or-no question: have we already seen this value? It stores each distinct value once.",
+    "paragraphs": [
+      "Start with equality, loops and membership tests. For [4, 1, 4], the set starts empty, grows to {4, 1}, then stays the same size when the last 4 arrives. The repeat is an event in the input, even though it adds no new member."
+    ],
+    "questions": [
+      {
+        "prompt": "After inserting 4 twice, how many members does the set contain?",
+        "options": [
+          "2",
+          "1",
+          "0"
+        ],
+        "why": "Equal values represent one member, even across multiple insertions."
+      }
+    ]
+  },
+  "pattern": {
+    "intro": "Use a set for uniqueness, shared membership or detecting a repeat. Compare each incoming value with the collection built from earlier positions.",
+    "paragraphs": [
+      "Checking before insertion matters. Checking after insertion would label every value a repeat. A set alone cannot tell you how many times a value appeared or where it first appeared."
+    ],
+    "questions": [
+      {
+        "prompt": "Which task fits a set directly?",
+        "options": [
+          "Checking whether an ID has appeared",
+          "Counting appearances per ID",
+          "Retrieving the second occurrence index"
+        ],
+        "why": "Membership alone answers the first question. Counts and positions need extra information."
+      },
+      {
+        "prompt": "When should you test membership to detect an earlier occurrence?",
+        "options": [
+          "After clearing the set",
+          "Only after the loop",
+          "Before inserting this value"
+        ],
+        "why": "At that moment, the set describes just the earlier positions."
+      }
+    ]
+  },
+  "trace": {
+    "title": "Inspect the seen set",
+    "intro": "Predict membership before each insertion. The display lists members in encounter order for readability; the algorithm relies only on membership.",
+    "questions": [
+      {
+        "prompt": "How many repeat visits occur in [7, 7, 7]?",
+        "options": [
+          "1",
+          "2",
+          "3"
+        ],
+        "why": "The first visit inserts 7; both later visits find it present."
+      }
+    ]
+  },
+  "walkthrough": {
+    "intro": "The Python code counts repeat visits, including the third and later occurrences. It does not count the number of distinct repeated values.",
+    "paragraphs": [
+      "For standard hashable integers, membership and insertion take O(1) on average. A full scan takes expected O(n) time and O(u) space for u distinct values. Collisions can slow hashing."
+    ],
+    "questions": [
+      {
+        "prompt": "What does the scan return for distinct values?",
+        "options": [
+          "0",
+          "The length of the array",
+          "The smallest value"
+        ],
+        "why": "No membership test finds a previous visit."
+      }
+    ]
+  },
+  "exercise": {
+    "title": "Count shared distinct values",
+    "description": "Return the number of distinct integers appearing in both input lists. A value earns one point even if repeated in either list.",
+    "example": "[2, 2, 5] and [2, 5, 5] share two distinct integers.",
+    "starter": "def shared_count(first, second):\n    available = set(first)\n    shared = set()\n    for value in second:\n        # Which values belong in shared?\n        pass\n    return len(shared)"
+  },
+  "assessment": [
+    {
+      "prompt": "What space is needed if n values are all different?",
+      "options": [
+        "O(1)",
+        "O(log n)",
+        "O(n)"
+      ],
+      "why": "Every different value becomes a member."
+    },
+    {
+      "prompt": "Which input has one distinct member and three repeat visits?",
+      "options": [
+        "[1, 2, 3]",
+        "[3, 3, 3, 3]",
+        "[1, 2, 1, 2]"
+      ],
+      "why": "Only the first 3 grows the set."
+    },
+    {
+      "prompt": "What information is lost when a list becomes a set?",
+      "options": [
+        "Multiplicity",
+        "Which values occurred",
+        "Whether a particular value occurred"
+      ],
+      "why": "Multiple occurrences collapse into a single member."
+    },
+    {
+      "prompt": "What does average-case constant-time membership assume?",
+      "options": [
+        "Inputs sorted in advance",
+        "All values are positive",
+        "A hash table with well-distributed hashes"
+      ],
+      "why": "Heavy collisions can increase lookup work."
+    }
+  ]
+}

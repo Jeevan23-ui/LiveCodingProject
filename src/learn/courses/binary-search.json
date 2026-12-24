@@ -1,0 +1,122 @@
+{
+  "id": "binary-search",
+  "concept": {
+    "intro": "Binary search keeps an interval of positions that might still hold the target. Compare the middle value with the target and discard the half that cannot contain it.",
+    "paragraphs": [
+      "Start with sorted order, indices and integer division. In [2, 4, 7, 9, 12], searching for 9 starts at 7. Every value to its left is at most 7, so all those positions can be eliminated together."
+    ],
+    "questions": [
+      {
+        "prompt": "What must hold before the conventional array search begins?",
+        "options": [
+          "Every value is positive",
+          "Values are sorted",
+          "The length is even"
+        ],
+        "why": "Sorted order is the evidence that an entire half can be discarded."
+      }
+    ]
+  },
+  "pattern": {
+    "intro": "Use this version when values are in nondecreasing order and you can access the middle position cheaply. It can return any matching index when duplicates exist.",
+    "paragraphs": [
+      "Sorting solely for one query can cost more than a scan and can change original positions. With unsorted data, the comparison at the middle says nothing reliable about either half."
+    ],
+    "questions": [
+      {
+        "prompt": "When mid is smaller than the target, which positions are impossible?",
+        "options": [
+          "Every position up to and including mid",
+          "Only the final position",
+          "Every position strictly after mid"
+        ],
+        "why": "Values on the left are no larger than the tested value."
+      },
+      {
+        "prompt": "Why move low to mid + 1?",
+        "options": [
+          "To keep the interval the same size",
+          "Because indices begin at one",
+          "Mid was tested and cannot match"
+        ],
+        "why": "Excluding the tested index ensures the loop makes progress."
+      }
+    ]
+  },
+  "trace": {
+    "title": "Narrow the search interval",
+    "intro": "Inspect low, mid and high before each cut. Outlined cells have already been eliminated. Change the target from 9 to 8 to see an unsuccessful search.",
+    "questions": [
+      {
+        "prompt": "Search [2,4,7,9,12] for 8. After comparing 7, what is low?",
+        "options": [
+          "2",
+          "3",
+          "1"
+        ],
+        "why": "Index 2 and all earlier indices have been ruled out."
+      }
+    ]
+  },
+  "walkthrough": {
+    "intro": "Both bounds are inclusive. Search while low ≤ high, so a one-element interval still gets checked. After a miss at mid, exclude mid itself when moving the bound.",
+    "paragraphs": [
+      "The remaining interval roughly halves after each comparison. Time is O(log n) and the iterative search uses O(1) extra space. The −1 return value signals a miss."
+    ],
+    "questions": [
+      {
+        "prompt": "What does the code return for [5] with target 5?",
+        "options": [
+          "0",
+          "−1",
+          "5"
+        ],
+        "why": "The single candidate is checked and its index is returned."
+      }
+    ]
+  },
+  "exercise": {
+    "title": "Find the insertion boundary",
+    "description": "Return the first index whose value is at least target in a nondecreasing list. Return the list length if every value is smaller. Use an interval with an exclusive upper bound.",
+    "example": "[1, 3, 3, 7] and 3 returns 1. A target of 8 returns 4.",
+    "starter": "def insertion_index(values, target):\n    low, high = 0, len(values)\n    while low < high:\n        mid = (low + high) // 2\n        # Narrow the interval while keeping the first qualifying index.\n        break\n    return low"
+  },
+  "assessment": [
+    {
+      "prompt": "What ends an unsuccessful inclusive search?",
+      "options": [
+        "low == high",
+        "The target is even",
+        "low > high"
+      ],
+      "why": "Crossed bounds mean no candidate remains."
+    },
+    {
+      "prompt": "After halving 64 candidates three times, roughly how many remain?",
+      "options": [
+        "32",
+        "8",
+        "3"
+      ],
+      "why": "64 becomes about 32, then 16, then 8."
+    },
+    {
+      "prompt": "With duplicates, what does returning at the first equality guarantee?",
+      "options": [
+        "A matching index",
+        "The first matching index",
+        "The last matching index"
+      ],
+      "why": "A boundary-search variant is needed to guarantee the earliest or latest match."
+    },
+    {
+      "prompt": "Which query is a poor fit without preprocessing?",
+      "options": [
+        "Repeated lookup in sorted scores",
+        "Check membership in sorted IDs",
+        "Find a value in a newly received unsorted array"
+      ],
+      "why": "The order needed to justify a half-interval elimination is missing."
+    }
+  ]
+}

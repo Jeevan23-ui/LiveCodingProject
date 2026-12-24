@@ -1,0 +1,122 @@
+{
+  "id": "prefix-sum",
+  "concept": {
+    "intro": "A prefix total records everything before a boundary. P[0] = 0; P[i] is the sum of the first i values. For [4, −1, 3], the four boundary totals are [0, 4, 3, 6].",
+    "paragraphs": [
+      "Start with a running total and zero-based indices. To sum values at positions 1 and 2, subtract everything before position 1 from everything before position 3. The shared prefix cancels, leaving 6 − 4 = 2."
+    ],
+    "questions": [
+      {
+        "prompt": "What is P[2] for [4, −1, 3]?",
+        "options": [
+          "3",
+          "−1",
+          "6"
+        ],
+        "why": "P[2] covers exactly the first two values."
+      }
+    ]
+  },
+  "pattern": {
+    "intro": "Build prefix totals when many ranges of the same, unchanged data will be queried. Subtraction works with negative numbers too.",
+    "paragraphs": [
+      "Choose an interval convention and use it consistently. Here [left, stop) includes left and excludes stop. An empty range has equal boundaries. Changing an early value makes all later prefix totals stale."
+    ],
+    "questions": [
+      {
+        "prompt": "Which workload benefits most?",
+        "options": [
+          "One lookup of the first element",
+          "Frequent updates followed by no queries",
+          "Many sum queries on an unchanged array"
+        ],
+        "why": "The one-time construction cost is shared across many queries."
+      },
+      {
+        "prompt": "What does [2, 2) contain?",
+        "options": [
+          "The element at index 2",
+          "No values",
+          "The first two values"
+        ],
+        "why": "The starting and stopping boundaries coincide."
+      }
+    ]
+  },
+  "trace": {
+    "title": "Build totals and query a range",
+    "intro": "Watch a new boundary total appear after each value. The final frame uses two boundary totals for the chosen half-open range.",
+    "questions": [
+      {
+        "prompt": "For prefix totals [0, 4, 3, 6], what is the sum of [1, 3)?",
+        "options": [
+          "2",
+          "3",
+          "6"
+        ],
+        "why": "Subtract P[1] from P[3]: 6 − 4 = 2."
+      }
+    ]
+  },
+  "walkthrough": {
+    "intro": "Append the old total plus the next value. With n values there are n + 1 boundaries. The last boundary is legal even though it is not a valid element index.",
+    "paragraphs": [
+      "Building P costs O(n) time and O(n) extra space. Once built, each range sum costs O(1). For a single short range, direct addition may take less work."
+    ],
+    "questions": [
+      {
+        "prompt": "Why allocate n + 1 totals?",
+        "options": [
+          "The array always has a dummy element at the end",
+          "Every element needs two new indices",
+          "There is a boundary before the first value and one after every value"
+        ],
+        "why": "All half-open intervals can then be expressed using boundary indices."
+      }
+    ]
+  },
+  "exercise": {
+    "title": "Count balanced cuts",
+    "description": "Return how many cuts split an integer list into two nonempty parts with equal sums. A cut after index i includes values[i] on the left. Negative values are allowed.",
+    "example": "[1, −1, 0, 0] has two balanced cuts, after indices 1 and 2. A one-element list has none.",
+    "starter": "def balanced_cuts(values):\n    total = sum(values)\n    left = cuts = 0\n    for i in range(len(values) - 1):\n        left += values[i]\n        # Compare the prefix with the rest.\n    return cuts"
+  },
+  "assessment": [
+    {
+      "prompt": "For [5, −5, 2], what is the sum of [0, 2)?",
+      "options": [
+        "2",
+        "0",
+        "5"
+      ],
+      "why": "The first two elements cancel."
+    },
+    {
+      "prompt": "Which expression sums [left, stop)?",
+      "options": [
+        "P[stop] − P[left]",
+        "P[left] − P[stop]",
+        "P[stop] + P[left]"
+      ],
+      "why": "The later total includes the earlier prefix; subtract it once."
+    },
+    {
+      "prompt": "What is the time for q range queries after preprocessing?",
+      "options": [
+        "O(nq)",
+        "O(log q)",
+        "O(q)"
+      ],
+      "why": "Each query performs two lookups and one subtraction."
+    },
+    {
+      "prompt": "If values[0] changes, which saved totals need attention?",
+      "options": [
+        "Only P[0]",
+        "Every P[i] with i ≥ 1",
+        "None of them"
+      ],
+      "why": "Each nonempty prefix includes the changed value."
+    }
+  ]
+}

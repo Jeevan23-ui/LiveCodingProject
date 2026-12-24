@@ -1,0 +1,66 @@
+{
+  "function": "balanced_cuts",
+  "cases": [
+    {
+      "args": [
+        [
+          1,
+          -1,
+          0,
+          0
+        ]
+      ],
+      "expected": 2,
+      "feedback": "Different cut positions can have the same running sum."
+    },
+    {
+      "args": [
+        []
+      ],
+      "expected": 0,
+      "feedback": "Both sides must contain an element."
+    },
+    {
+      "args": [
+        [
+          5
+        ]
+      ],
+      "expected": 0,
+      "feedback": "A single value cannot be divided into two nonempty parts."
+    },
+    {
+      "args": [
+        [
+          2,
+          2
+        ]
+      ],
+      "expected": 1,
+      "feedback": "Compare the two sums after adding the current value."
+    },
+    {
+      "args": [
+        [
+          0,
+          0,
+          0,
+          0
+        ]
+      ],
+      "expected": 3,
+      "feedback": "Stop before the final value."
+    },
+    {
+      "args": [
+        [
+          -2,
+          -1,
+          -3
+        ]
+      ],
+      "expected": 1,
+      "feedback": "Signed totals use the same left/right comparison."
+    }
+  ]
+}

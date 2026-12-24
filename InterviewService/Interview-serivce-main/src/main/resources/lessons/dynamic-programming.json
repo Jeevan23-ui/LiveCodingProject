@@ -1,0 +1,56 @@
+{
+  "function": "cheapest_landing",
+  "cases": [
+    {
+      "args": [
+        []
+      ],
+      "expected": 0,
+      "feedback": "An empty route has no cost."
+    },
+    {
+      "args": [
+        [
+          5
+        ]
+      ],
+      "expected": 5,
+      "feedback": "Pay for the starting stone."
+    },
+    {
+      "args": [
+        [
+          2,
+          8
+        ]
+      ],
+      "expected": 10,
+      "feedback": "Stone one has just one predecessor."
+    },
+    {
+      "args": [
+        [
+          2,
+          8,
+          1,
+          3
+        ]
+      ],
+      "expected": 6,
+      "feedback": "Compare both valid predecessor costs."
+    },
+    {
+      "args": [
+        [
+          0,
+          7,
+          0,
+          6,
+          0
+        ]
+      ],
+      "expected": 0,
+      "feedback": "A computed zero is a valid cost."
+    }
+  ]
+}

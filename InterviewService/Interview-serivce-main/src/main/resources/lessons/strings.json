@@ -1,0 +1,40 @@
+{
+  "function": "compact_spaces",
+  "cases": [
+    {
+      "args": [
+        "  a   B "
+      ],
+      "expected": " a B ",
+      "feedback": "Keep one space from each run, including at the ends."
+    },
+    {
+      "args": [
+        ""
+      ],
+      "expected": "",
+      "feedback": "An empty input has no characters to emit."
+    },
+    {
+      "args": [
+        "    "
+      ],
+      "expected": " ",
+      "feedback": "A run containing only spaces still emits one space."
+    },
+    {
+      "args": [
+        "HiHi"
+      ],
+      "expected": "HiHi",
+      "feedback": "Keep the original case and repeated letters."
+    },
+    {
+      "args": [
+        "a b  c"
+      ],
+      "expected": "a b c",
+      "feedback": "A non-space begins a new separation between runs."
+    }
+  ]
+}

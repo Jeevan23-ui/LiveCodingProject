@@ -1,0 +1,122 @@
+{
+  "id": "dynamic-programming",
+  "concept": {
+    "intro": "Count paths up a staircase using jumps of one or two steps. Work backwards from step 4. Its last jump came from step 3 or step 2. Counting step 3 also asks about step 2. The same question appears twice.",
+    "paragraphs": [
+      "Define ways(i) as the number of paths from ground level to step i. There is one empty path to step 0 and one path to step 1. The last-jump groups are disjoint, so add their counts."
+    ],
+    "questions": [
+      {
+        "prompt": "Which state is needed by both ways(4) and ways(3) directly?",
+        "options": [
+          "ways(0)",
+          "ways(2)",
+          "ways(4)"
+        ],
+        "why": "Subtract one or two from the destination."
+      }
+    ]
+  },
+  "pattern": {
+    "intro": "When the same state recurs, save its answer. Memoization fills a cache on demand. Tabulation fills smaller states first so each dependency is ready.",
+    "paragraphs": [
+      "For optimization, optimal substructure means a best solution can use best solutions to smaller states. For minimum cost to land on a step, add its landing cost to the smaller predecessor cost. Counting paths uses addition instead of minimum. Choose the operation to match the question."
+    ],
+    "questions": [
+      {
+        "prompt": "Why add the predecessor counts?",
+        "options": [
+          "All paths have equal length",
+          "We want the cheapest path",
+          "The last jumps form disjoint groups"
+        ],
+        "why": "Each path has exactly one last jump."
+      },
+      {
+        "prompt": "What makes a state a valid cache key?",
+        "options": [
+          "It determines the remaining answer",
+          "It is always positive",
+          "It is visited only once"
+        ],
+        "why": "Two visits with the same key must describe the same subproblem."
+      }
+    ]
+  },
+  "trace": {
+    "title": "Compare three ways to count paths",
+    "intro": "Start with repeated calls. Switch to memoized calls to watch a repeated state reuse its cache entry. Finish with the table to see exactly which two earlier entries each calculation reads.",
+    "questions": [
+      {
+        "prompt": "What should a memoized call do on a cache hit?",
+        "options": [
+          "Expand both children again",
+          "Return the saved answer",
+          "Clear the cache"
+        ],
+        "why": "The saved state already contains the full answer."
+      }
+    ]
+  },
+  "walkthrough": {
+    "intro": "For step 4 the counts are 1, 1, 2, 3, 5. A cache must distinguish an unknown state from a computed count. A table must be filled in dependency order.",
+    "paragraphs": [
+      "Direct recursion takes exponential time and O(n) stack space. Memoization and tabulation use O(n) states and O(n) additions. Memoization also uses the call stack. If only the final count is needed, the last two counts suffice for O(1) stored integers. These bounds count arithmetic operations."
+    ],
+    "questions": [
+      {
+        "prompt": "Why fill the table in increasing index order?",
+        "options": [
+          "Both predecessors are already settled",
+          "It sorts the counts",
+          "It prevents all memory use"
+        ],
+        "why": "Each transition reads smaller indices."
+      }
+    ]
+  },
+  "exercise": {
+    "title": "Cheapest landing cost",
+    "description": "Start on stone 0 and pay its cost. Move one or two stones forward and pay each landing cost. Return the minimum cost to reach the last stone. Costs are nonnegative. An empty list costs zero.",
+    "example": "[2, 8, 1, 3] costs 6 along stones 0 → 2 → 3.",
+    "starter": "def cheapest_landing(costs):\n    if not costs:\n        return 0\n    # Define the cheapest cost to reach each stone.\n    pass"
+  },
+  "assessment": [
+    {
+      "prompt": "How many paths reach step 3?",
+      "options": [
+        "2",
+        "4",
+        "3"
+      ],
+      "why": "The paths are 1+1+1, 1+2 and 2+1."
+    },
+    {
+      "prompt": "What does ways(0) = 1 count?",
+      "options": [
+        "One jump of length one",
+        "The empty path",
+        "A negative jump"
+      ],
+      "why": "Doing nothing reaches the starting position once."
+    },
+    {
+      "prompt": "What can be kept when only the final staircase count matters?",
+      "options": [
+        "Two previous counts",
+        "Only the target index",
+        "Every recursive path"
+      ],
+      "why": "The recurrence reads the two preceding states."
+    },
+    {
+      "prompt": "For cheapest cost, which operation chooses between valid predecessor costs?",
+      "options": [
+        "Sum of all paths",
+        "Maximum index",
+        "Minimum"
+      ],
+      "why": "A cheapest path chooses the cheaper prefix and adds the landing cost."
+    }
+  ]
+}

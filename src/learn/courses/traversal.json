@@ -1,0 +1,122 @@
+{
+  "id": "traversal",
+  "concept": {
+    "intro": "Read one value at a time and carry a small summary of the part you have already visited.",
+    "paragraphs": [
+      "Start with array indices, a loop and an if condition. To audit temperatures [3, −2, 0, −4], count freezing readings and add their values. Before reading index 2, the count is 1 and the sum is −2. Each summary describes only the visited prefix."
+    ],
+    "questions": [
+      {
+        "prompt": "After two freezing readings of −3 and 0, what is their count?",
+        "options": [
+          "−3",
+          "2",
+          "0"
+        ],
+        "why": "Each qualifying reading contributes one to the count."
+      }
+    ]
+  },
+  "pattern": {
+    "intro": "Use a scan when every reading can change the answer. A counter tracks how many readings qualify. A total tracks how much they contribute.",
+    "paragraphs": [
+      "Initialize both summaries before the loop. Resetting inside loses earlier work. A final total alone cannot tell you which readings qualified."
+    ],
+    "questions": [
+      {
+        "prompt": "Which task can use a running total alone?",
+        "options": [
+          "Total distance from a list of daily distances",
+          "Return each distance in sorted order",
+          "Return all distinct routes"
+        ],
+        "why": "Adding the next daily distance updates the entire summary."
+      },
+      {
+        "prompt": "Where should a counter start at zero?",
+        "options": [
+          "On every iteration",
+          "Only after the first match",
+          "Before visiting the first value"
+        ],
+        "why": "Starting once preserves earlier matches and handles empty input."
+      }
+    ]
+  },
+  "trace": {
+    "title": "Count and accumulate",
+    "intro": "Follow the current temperature. Compare the counter with the running sum when zero is visited.",
+    "questions": [
+      {
+        "prompt": "A zero arrives when the freezing count is 2 and total is −7. What changes?",
+        "options": [
+          "Total becomes 0",
+          "Count becomes 3, total stays −7",
+          "Both stay unchanged"
+        ],
+        "why": "Zero satisfies the inclusive test. Adding it leaves the total unchanged."
+      }
+    ]
+  },
+  "walkthrough": {
+    "intro": "The Python loop visits readings in order. The condition includes zero, so a zero increments the count without changing the sum.",
+    "paragraphs": [
+      "There is one comparison per reading: O(n) time. Two accumulators use O(1) extra space. Empty input returns two zeroes."
+    ],
+    "questions": [
+      {
+        "prompt": "What summary is returned for [2, 5]?",
+        "options": [
+          "(0, 0)",
+          "(2, 7)",
+          "(0, 7)"
+        ],
+        "why": "Neither reading qualifies, so both initial values survive."
+      }
+    ]
+  },
+  "exercise": {
+    "title": "Total readings above a threshold",
+    "description": "Return the sum of the readings strictly greater than threshold. Keep a single running total and return zero when none qualify.",
+    "example": "[4, 7, 7, 9] with threshold 7 returns 9.",
+    "starter": "def total_above(values, threshold):\n    total = 0\n    for value in values:\n        # Decide whether this reading contributes.\n        pass\n    return total"
+  },
+  "assessment": [
+    {
+      "prompt": "How many comparisons does the scan need for n readings?",
+      "options": [
+        "1",
+        "n²",
+        "n"
+      ],
+      "why": "Every position is tested once."
+    },
+    {
+      "prompt": "What is the freezing summary for [−1, 2, −1]?",
+      "options": [
+        "(1, −1)",
+        "(2, −2)",
+        "(3, 0)"
+      ],
+      "why": "Both occurrences count, even though their values match."
+    },
+    {
+      "prompt": "Which change would accidentally exclude zero?",
+      "options": [
+        "Testing value < 0",
+        "Starting the total at zero",
+        "Visiting the last element"
+      ],
+      "why": "A strict inequality excludes the boundary."
+    },
+    {
+      "prompt": "What does the counter describe immediately before index i?",
+      "options": [
+        "Matches across the whole array",
+        "The sum through i",
+        "Matches at indices below i"
+      ],
+      "why": "Only previously visited positions have contributed."
+    }
+  ]
+}

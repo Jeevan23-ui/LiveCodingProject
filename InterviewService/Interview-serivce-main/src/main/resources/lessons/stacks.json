@@ -1,0 +1,40 @@
+{
+  "function": "type_with_undo",
+  "cases": [
+    {
+      "args": [
+        "ab#c"
+      ],
+      "expected": "ac",
+      "feedback": "Undo removes the most recent visible character."
+    },
+    {
+      "args": [
+        ""
+      ],
+      "expected": "",
+      "feedback": "Empty input produces empty text."
+    },
+    {
+      "args": [
+        "###"
+      ],
+      "expected": "",
+      "feedback": "A backspace on empty text has no effect."
+    },
+    {
+      "args": [
+        "##A"
+      ],
+      "expected": "A",
+      "feedback": "New letters can follow redundant backspaces."
+    },
+    {
+      "args": [
+        "abc##d"
+      ],
+      "expected": "ad",
+      "feedback": "Repeated backspaces remove characters in reverse insertion order."
+    }
+  ]
+}

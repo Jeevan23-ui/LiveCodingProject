@@ -1,0 +1,123 @@
+{
+  "id": "sliding-window",
+  "concept": {
+    "intro": "A window is a contiguous part of a sequence. Adjacent windows overlap, so keep the state they share and update only the entering and leaving elements.",
+    "paragraphs": [
+      "Start with indices, running sums and two pointers. Sliding width two from [4, −1] to [−1, 3] removes 4 and adds 3. The sum moves from 3 to 2."
+    ],
+    "questions": [
+      {
+        "prompt": "Which indices form a window?",
+        "options": [
+          "1, 3 and 5",
+          "0 and 4 with the middle omitted",
+          "2, 3 and 4"
+        ],
+        "why": "A window contains every position between its boundaries."
+      }
+    ]
+  },
+  "pattern": {
+    "intro": "For a fixed length k, every step removes exactly one old value and adds one new value. This works even with negatives.",
+    "paragraphs": [
+      "For a variable length, choose a rule that tells you when to shrink. To find the longest binary stretch with at most one zero, add each new bit and drop leftmost bits while the zero count exceeds one. Removing a bit never increases that count.",
+      "A sum limit with arbitrary negative values lacks that monotonic property. Shrinking on an oversized sum can miss a longer valid range after a later negative value."
+    ],
+    "questions": [
+      {
+        "prompt": "Which rule fits a fixed-width sum update?",
+        "options": [
+          "Add the new value only",
+          "Subtract the outgoing value and add the incoming one",
+          "Re-sort every window"
+        ],
+        "why": "The shared middle part already contributes to the current sum."
+      },
+      {
+        "prompt": "Why can a binary window shrink while it has too many zeroes?",
+        "options": [
+          "Removing the left bit cannot increase its zero count",
+          "All binary windows have equal sums",
+          "The longest window must start at zero"
+        ],
+        "why": "Shrinking eventually restores the at-most-one-zero condition."
+      }
+    ]
+  },
+  "trace": {
+    "title": "Grow and slide a window",
+    "intro": "Switch examples to compare a constant-width maximum sum with a stretch that changes width to regain validity.",
+    "questions": [
+      {
+        "prompt": "Width two slides from [4, −1] to [−1, 3]. What is the new sum?",
+        "options": [
+          "6",
+          "−2",
+          "2"
+        ],
+        "why": "3 − 4 + 3 = 2."
+      }
+    ]
+  },
+  "walkthrough": {
+    "intro": "In the fixed-width example, initialize best from a real window. Starting at zero gives the wrong answer when every possible sum is negative.",
+    "paragraphs": [
+      "In the binary example, the inner loop can shrink several times in one iteration. Each boundary advances at most n times overall. Both scans run in O(n) time and keep O(1) working state."
+    ],
+    "questions": [
+      {
+        "prompt": "Why initialize the maximum from the first actual window?",
+        "options": [
+          "The first value is always largest",
+          "Every valid sum might be negative",
+          "Zero cannot be represented"
+        ],
+        "why": "The reported best must come from a real window."
+      }
+    ]
+  },
+  "exercise": {
+    "title": "Count qualifying windows",
+    "description": "Count contiguous windows of exactly k readings whose sum is at least floor_sum. Inputs satisfy 1 ≤ k ≤ len(values). Readings can be negative.",
+    "example": "[2, −1, 4, 0], k=2, floor_sum=3 has sums 1, 3, 4. Return 2.",
+    "starter": "def qualifying_windows(values, k, floor_sum):\n    total = sum(values[:k])\n    count = int(total >= floor_sum)\n    for right in range(k, len(values)):\n        # Update the sum and test this window.\n        pass\n    return count"
+  },
+  "assessment": [
+    {
+      "prompt": "For [−5, −2, −3], what is the maximum width-two sum?",
+      "options": [
+        "−5",
+        "0",
+        "−2"
+      ],
+      "why": "The two sums are −7 and −5."
+    },
+    {
+      "prompt": "After appending a second zero to a valid variable window, what comes next?",
+      "options": [
+        "Discard the entire input",
+        "Increase the allowed zero count",
+        "Shrink until at most one zero remains"
+      ],
+      "why": "The window must regain validity before it can update the best length."
+    },
+    {
+      "prompt": "Why is the nested shrink loop linear overall?",
+      "options": [
+        "The inner loop executes only once ever",
+        "Each bit leaves at most once",
+        "Every bit has the same value"
+      ],
+      "why": "The left boundary never moves backward."
+    },
+    {
+      "prompt": "Which property can break shrinking by a running sum limit?",
+      "options": [
+        "Negative values can restore validity after an expansion",
+        "The presence of repeated values",
+        "A fixed width"
+      ],
+      "why": "A later negative value can lower a sum that was previously too large."
+    }
+  ]
+}

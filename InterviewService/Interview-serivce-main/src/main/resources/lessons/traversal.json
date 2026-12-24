@@ -1,0 +1,61 @@
+{
+  "function": "total_above",
+  "cases": [
+    {
+      "args": [
+        [
+          4,
+          7,
+          7,
+          9
+        ],
+        7
+      ],
+      "expected": 9,
+      "feedback": "Check the strict comparison for each reading."
+    },
+    {
+      "args": [
+        [],
+        0
+      ],
+      "expected": 0,
+      "feedback": "With no readings, what has contributed to the total?"
+    },
+    {
+      "args": [
+        [
+          4,
+          4
+        ],
+        4
+      ],
+      "expected": 0,
+      "feedback": "Equality does not clear the cutoff."
+    },
+    {
+      "args": [
+        [
+          -5,
+          -2,
+          0
+        ],
+        -4
+      ],
+      "expected": -2,
+      "feedback": "Keep the sign of each qualifying value."
+    },
+    {
+      "args": [
+        [
+          8,
+          8,
+          1
+        ],
+        3
+      ],
+      "expected": 16,
+      "feedback": "Count each qualifying occurrence in the sum."
+    }
+  ]
+}

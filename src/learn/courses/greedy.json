@@ -1,0 +1,122 @@
+{
+  "id": "greedy",
+  "concept": {
+    "intro": "A greedy algorithm commits to one choice at a time. Consider one room and meetings with fixed start and finish times. Your objective is to fit the largest number of meetings.",
+    "paragraphs": [
+      "A meeting can start exactly when another ends. All meetings are worth one point. Sorting by finish time gives a choice you can justify."
+    ],
+    "questions": [
+      {
+        "prompt": "What are we maximizing?",
+        "options": [
+          "Total duration",
+          "Number of meetings",
+          "Latest finish"
+        ],
+        "why": "Each meeting earns one point."
+      }
+    ]
+  },
+  "pattern": {
+    "intro": "Take the compatible meeting that ends first. In an optimal schedule, swap its first meeting for this one. The replacement ends no later, so every later meeting still fits. Repeat on the remaining meetings.",
+    "paragraphs": [
+      "Earliest start can fail: taking 0–7 blocks both 1–3 and 3–5. Also reconsider the objective if meetings have different rewards. Two short meetings worth one each can lose to an overlapping long meeting worth ten."
+    ],
+    "questions": [
+      {
+        "prompt": "Which choice leaves the most room for later starts?",
+        "options": [
+          "Earliest start",
+          "Longest duration",
+          "Earliest compatible finish"
+        ],
+        "why": "Ending earlier leaves every later compatible start available."
+      },
+      {
+        "prompt": "What makes the exchange argument work?",
+        "options": [
+          "The replacement ends no later",
+          "All possible schedules are identical",
+          "Every meeting starts together"
+        ],
+        "why": "Later meetings remain feasible after the swap."
+      }
+    ]
+  },
+  "trace": {
+    "title": "Choose compatible meetings",
+    "intro": "Inspect candidates in finish-time order. Purple marks the current decision. Selected meetings appear below.",
+    "questions": [
+      {
+        "prompt": "After accepting 1–3, what happens to 2–4?",
+        "options": [
+          "Move it to 3–5",
+          "Reject it",
+          "Accept it"
+        ],
+        "why": "Its fixed start precedes the occupied finish."
+      }
+    ]
+  },
+  "walkthrough": {
+    "intro": "Track the finish of the last accepted meeting. A rejected meeting leaves that boundary in place.",
+    "paragraphs": [
+      "Sorting costs O(n log n), followed by one O(n) scan. This version stores a sorted list and selected meetings in O(n) space. For presorted input, counting alone needs one boundary and a counter."
+    ],
+    "questions": [
+      {
+        "prompt": "After rejecting a meeting, which boundary is retained?",
+        "options": [
+          "Last accepted finish",
+          "Last rejected finish",
+          "First start"
+        ],
+        "why": "Only selected meetings occupy the room."
+      }
+    ]
+  },
+  "exercise": {
+    "title": "Remove conflicting bookings",
+    "description": "Given pairs [start, finish] with start < finish, return the fewest bookings to remove so one room can host the rest. Touching endpoints are compatible.",
+    "example": "[[0,6],[1,3],[3,5]] needs one removal. Keeping the two shorter bookings fills the room without overlap.",
+    "starter": "def minimum_removals(bookings):\n    ordered = sorted(bookings, key=lambda pair: pair[1])\n    # Count the bookings a single room can keep.\n    pass"
+  },
+  "assessment": [
+    {
+      "prompt": "Can 3–5 follow 1–3?",
+      "options": [
+        "Only if it is shorter",
+        "No",
+        "Yes"
+      ],
+      "why": "The room is free at time 3."
+    },
+    {
+      "prompt": "Which change invalidates the count-based proof for maximizing reward?",
+      "options": [
+        "Tied finish times",
+        "Unequal rewards",
+        "Empty input"
+      ],
+      "why": "Swapping may reduce reward even if it preserves count."
+    },
+    {
+      "prompt": "For 0–7, 1–3 and 3–5, how many meetings fit?",
+      "options": [
+        "2",
+        "1",
+        "3"
+      ],
+      "why": "The two shorter meetings touch without overlapping."
+    },
+    {
+      "prompt": "Which operation dominates for unsorted input?",
+      "options": [
+        "Comparing one pair",
+        "Updating the boundary",
+        "Sorting"
+      ],
+      "why": "Sorting precedes a single linear scan."
+    }
+  ]
+}
