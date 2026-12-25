@@ -11,16 +11,16 @@ Students can work through 13 interactive technique lessons, solve 30 seeded prob
 | React portal and Monaco editor | Authenticated student and admin workspaces, interactive visualizations, coding and interview practice |
 | Java 21 / Spring Boot user service | Account registration and JWT login, profile PDFs, account-specific lesson checkpoints, exercise scores and completion in MySQL `studentdb` |
 | Java 21 / Spring Boot interview service | Problem catalogue, test-case moderation, grading and submission analytics in MySQL `interviewdb` |
-| Judge0 | Executes student code with a language driver and server-supplied inputs. The application compares the output with private expected results. |
+| Code runner | Local Piston in Docker executes student code; manual deployments can use a Judge0-compatible service. The application compares output with server-supplied expected results. |
 | Python / FastAPI prep service | Contextual hints, PDF text extraction, account-filtered Chroma resume retrieval, interview questions and feedback using Groq |
 
 A lesson starts with a concept and a recognition check. Students step through an editable example, follow its Python dry run, complete a graded exercise and take a four-question assessment. Completion requires the stage checks, a fully passing guided run and at least three correct assessment answers. Students can revisit stages or open related Practice problems. Only a graded Practice submission contributes to Practice history.
 
-The tutor uses the draft, selected practice level and last verdict when available. Reviewed lesson hints remain available during model outages. Core lesson text, traces and assessments run independently of Groq. Guided code execution requires a reachable Judge0 service.
+The tutor uses the draft, selected practice level and last verdict when available. Reviewed lesson hints remain available during model outages. Core lesson text, traces and assessments run independently of Groq. Guided code execution requires a working code runner.
 
 ## Configuration and data
 
-Compose reads `PORTAL_DB_PASSWORD` and `PORTAL_JWT_SECRET` from the ignored root `.env`. The setup script creates these for a new installation. Keep the signing secret consistent across all three APIs. Configure `GROQ_API_KEY` in `backend/.env` for live interview generation. Optional overrides include `JUDGE0_URL`, `GROQ_MODEL` and `PORTAL_PORT`.
+Compose reads `PORTAL_DB_PASSWORD` and `PORTAL_JWT_SECRET` from the ignored root `.env`. The setup script creates these for a new installation. Keep the signing secret consistent across all three APIs. Configure `GROQ_API_KEY` in `backend/.env` for live interview generation. Docker installs Piston runtimes on first start and retains them in a named volume. Optional overrides include `GROQ_MODEL` and `PORTAL_PORT`.
 
 The advanced lessons use the existing schema and technique IDs. Starting Compose with demo seeding enabled populates missing catalogue titles. Existing volumes retain accounts, submissions and lesson progress. Older databases with unreviewed test-case statuses have a separate one-time procedure in [RUNNING.md](RUNNING.md).
 
@@ -34,11 +34,11 @@ Open PowerShell in the directory containing `compose.yaml` with Docker Desktop r
 .\setup-docker.ps1
 # Set GROQ_API_KEY in backend/.env for the AI workflows.
 docker compose config --quiet
-docker compose up --build -d --wait --wait-timeout 420
+docker compose up --build -d --wait --wait-timeout 1200
 docker compose ps
 ```
 
-Open http://localhost:3000. Judge0 runs code, Groq generates AI feedback, and the prep service uses a local embedding model for resume search. The first start downloads the model. See [RUNNING.md](RUNNING.md) for Admin setup, demo rehearsal, service configuration, and manual startup.
+Open http://localhost:3000. Local Piston runs code, Groq generates AI feedback, and the prep service uses a local embedding model for resume search. The first start downloads the model and the code runtimes. See [RUNNING.md](RUNNING.md) for Admin setup, demo rehearsal, service configuration, and manual startup.
 
 ## Checks
 

@@ -1,6 +1,6 @@
 package com.Darshan.interview_service.controller;
 
-import com.Darshan.interview_service.service.Judge0Service;
+import com.Darshan.interview_service.service.CodeRunnerService;
 import java.nio.charset.StandardCharsets;
 import java.util.Base64;
 import java.util.List;
@@ -17,7 +17,7 @@ import org.springframework.web.client.RestClientException;
 @RestController
 @RequestMapping("/api/submissions/lesson")
 public class PairExerciseController {
-    private final Judge0Service judge;
+    private final CodeRunnerService judge;
 
 
     record Example(String input, String expected, String feedback) {}
@@ -38,7 +38,7 @@ public class PairExerciseController {
     record Suite(List<Example> cases, String driver) {}
     private final Map<String, Suite> suites;
 
-    public PairExerciseController(Judge0Service judge, ObjectMapper mapper) throws IOException {
+    public PairExerciseController(CodeRunnerService judge, ObjectMapper mapper) throws IOException {
         this.judge = judge;
         Map<String, Suite> loaded = new HashMap<>();
         loaded.put("two-pointers", new Suite(CASES, DRIVER));

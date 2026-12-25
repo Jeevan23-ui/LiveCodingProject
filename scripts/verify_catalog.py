@@ -41,7 +41,7 @@ def rewards(values):
 
 # Independent oracles for the original twenty problems, evaluated on small seed cases.
 ORACLES = {
-    "Demo Two Sum": "def two_sum(a,t): return next(([i,j] for i in range(len(a)) for j in range(i+1,len(a)) if a[i]+a[j]==t), [])",
+    "Two Sum": "def two_sum(a,t): return next(([i,j] for i in range(len(a)) for j in range(i+1,len(a)) if a[i]+a[j]==t), [])",
     "Reverse String": "def solve(x): return x[::-1]",
     "Count Vowels": "def solve(x): return sum(c in 'aeiou' for c in x.lower())",
     "Factorial": "from math import factorial as solve",

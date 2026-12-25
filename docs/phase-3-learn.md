@@ -11,7 +11,7 @@ Each row includes problems that use the technique as a primary or secondary appr
 | Foundations | Traversal and counting | Start here | Reverse String, Count Vowels, Factorial, Fibonacci Number, Reverse Digits, Largest Array Value, Count Even Values, Digit Sum, First Unique Letter, Maximum Single Trade Profit |
 | Foundations | Working with strings | Traversal and counting | Reverse String, Count Vowels, Palindrome Check, First Unique Letter, Balanced Brackets, Longest Distinct Substring |
 | Foundations | Hash sets | Traversal and counting | Contains Duplicate |
-| Foundations | **Hash maps** | Traversal and counting, Hash sets | Demo Two Sum, First Unique Letter, Longest Distinct Substring, Count Zero Sum Subarrays |
+| Foundations | **Hash maps** | Traversal and counting, Hash sets | Two Sum, First Unique Letter, Longest Distinct Substring, Count Zero Sum Subarrays |
 | Foundations | Integer arithmetic | Traversal and counting | Reverse Digits, Digit Sum, Integer Square Root, Missing Number |
 | Problem-solving patterns | **Two pointers** | Traversal and counting, Working with strings | Palindrome Check, Distinct Values in Sorted Order, Longest Binary Run, Trapped Rain Water |
 | Problem-solving patterns | Binary search | Traversal and counting | Integer Square Root, Smallest Sorted Square, Longest Increasing Subsequence |

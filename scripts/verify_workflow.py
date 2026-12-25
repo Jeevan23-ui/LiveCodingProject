@@ -164,7 +164,7 @@ def main():
         print("PASS profile upload, metadata and identical download", flush=True)
 
         problems = student.get(interview + "/problems").json()
-        problem = next(p for p in problems if p["title"] == "Demo Two Sum")
+        problem = next(p for p in problems if p["title"] == "Two Sum")
         cases = interview + f"/problems/{problem['id']}/testcases"
         review = interview + "/admin/testcases"
         assert len(student.get(cases).json()) == 1 and len(admin.get(cases).json()) == 3

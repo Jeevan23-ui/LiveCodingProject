@@ -482,6 +482,18 @@ test("confirms an admin moderation decision and removes the case after success",
     expect(await within(queue).findByText("There are no test cases waiting for review.")).toBeVisible();
 });
 
+test("loads new suggestions when an admin returns to the moderation queue", async () => {
+    api.get.mockResolvedValue({ data: { email, role: "ADMIN" } });
+    interviewApi.get.mockResolvedValueOnce({ data: [] }).mockResolvedValueOnce({
+        data: [{ id: 16, problemId: 11, problemTitle: "Two Sum", submittedBy: email, input: "1", expectedOutput: "1" }],
+    });
+    open("/admin");
+    await screen.findByText("There are no test cases waiting for review.");
+    fireEvent.click(screen.getByRole("button", { name: "Add problem", exact: true }));
+    fireEvent.click(screen.getByRole("button", { name: "Test-case requests" }));
+    expect(await screen.findByText("Two Sum")).toBeVisible();
+});
+
 test("adds a problem without loading the catalog and keeps the draft when creation fails", async () => {
     api.get.mockResolvedValue({ data: { email, role: "ADMIN" } });
     interviewApi.post.mockRejectedValueOnce(new Error("Request failed"));

@@ -24,8 +24,10 @@ class DemoDataSeederTests {
         when(repository.findAll()).thenReturn(problems);
         when(repository.save(any(Problem.class))).thenAnswer(call -> {
             Problem problem = call.getArgument(0);
-            problem.setId((long) problems.size() + 1);
-            problems.add(problem);
+            if (problem.getId() == null) {
+                problem.setId((long) problems.size() + 1);
+                problems.add(problem);
+            }
             return problem;
         });
         when(caseRepository.save(any(TestCase.class))).thenAnswer(call -> {
@@ -36,8 +38,17 @@ class DemoDataSeederTests {
 
         var seeder = new DemoDataSeeder(repository, caseRepository);
         seeder.run();
+        Problem twoSum = problems.getFirst();
+        assertEquals("Two Sum", twoSum.getTitle());
+        Long twoSumId = twoSum.getId();
+        int seedCaseCount = cases.size();
+        twoSum.setTitle("Demo Two Sum");
+        seeder.run();
         seeder.run();
 
+        assertEquals("Two Sum", twoSum.getTitle());
+        assertEquals(twoSumId, twoSum.getId());
+        assertEquals(seedCaseCount, cases.size());
         assertEquals(30, problems.size());
         assertEquals(30, problems.stream().map(Problem::getTitle).distinct().count());
         assertEquals(4, problems.subList(20, 30).stream().filter(problem -> "EASY".equals(problem.getDifficulty())).count());

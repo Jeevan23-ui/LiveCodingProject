@@ -2,6 +2,7 @@ package com.Darshan.interview_service.service;
 
 import tools.jackson.databind.JsonNode;
 import tools.jackson.databind.ObjectMapper;
+import org.springframework.boot.autoconfigure.condition.ConditionalOnProperty;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.http.*;
 import org.springframework.http.client.SimpleClientHttpRequestFactory;
@@ -17,7 +18,8 @@ import java.util.Map;
 import java.util.concurrent.TimeUnit;
 
 @Service
-public class Judge0Service {
+@ConditionalOnProperty(name = "runner.provider", havingValue = "judge0", matchIfMissing = true)
+public class Judge0Service implements CodeRunnerService {
 
     private final RestTemplate restTemplate;
     private final ObjectMapper mapper = new ObjectMapper();
@@ -44,6 +46,7 @@ public class Judge0Service {
             "javascript", 63
     );
 
+    @Override
     public JsonNode submitAndWait(String code, String language, String stdin) {
         Integer languageId = LANGUAGE_IDS.get(language.toLowerCase(Locale.ROOT));
         if (languageId == null) {

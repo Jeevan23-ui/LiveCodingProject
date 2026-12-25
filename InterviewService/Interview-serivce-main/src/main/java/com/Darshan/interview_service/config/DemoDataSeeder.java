@@ -11,6 +11,8 @@ import org.springframework.stereotype.Component;
 @Component
 @ConditionalOnProperty(name = "demo.data.enabled", havingValue = "true")
 public class DemoDataSeeder implements CommandLineRunner {
+    private static final String TWO_SUM = "Two Sum";
+    private static final String LEGACY_TWO_SUM = "Demo Two Sum";
     private final ProblemRepository problems;
     private final TestCaseRepository testCases;
 
@@ -321,20 +323,24 @@ public class DemoDataSeeder implements CommandLineRunner {
                 """;
 
     private void seedTwoSum() {
-        var existing = problems.findAll().stream()
-                .filter(p -> "Demo Two Sum".equalsIgnoreCase(p.getTitle())).findFirst();
+        var catalog = problems.findAll();
+        var existing = catalog.stream().filter(p -> TWO_SUM.equalsIgnoreCase(p.getTitle())).findFirst()
+                .or(() -> catalog.stream().filter(p -> LEGACY_TWO_SUM.equalsIgnoreCase(p.getTitle())).findFirst());
         if (existing.isPresent()) {
             Problem seeded = existing.get();
+            boolean rename = LEGACY_TWO_SUM.equalsIgnoreCase(seeded.getTitle());
             String legacyDriver = TWO_SUM_JAVA_DRIVER.replace("\\\\s+", "\\s+");
-            if (legacyDriver.equals(seeded.getDriverSuffixJava())) {
+            boolean repair = legacyDriver.equals(seeded.getDriverSuffixJava());
+            if (rename) seeded.setTitle(TWO_SUM);
+            if (repair) {
                 seeded.setDriverSuffixJava(TWO_SUM_JAVA_DRIVER);
-                problems.save(seeded);
             }
+            if (rename || repair) problems.save(seeded);
             return;
         }
 
         Problem problem = new Problem();
-        problem.setTitle("Demo Two Sum");
+        problem.setTitle(TWO_SUM);
         problem.setDescription("Given integers on the first input line and a target on the second, return indices of two numbers whose sum is the target. Exactly one answer exists. Return indices in ascending order.");
         problem.setDifficulty("EASY");
         problem.setTopic("Arrays");

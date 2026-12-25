@@ -7,7 +7,7 @@ import com.Darshan.interview_service.model.TestCase;
 import com.Darshan.interview_service.repository.ProblemRepository;
 import com.Darshan.interview_service.repository.SubmissionRepository;
 import com.Darshan.interview_service.repository.TestCaseRepository;
-import com.Darshan.interview_service.service.Judge0Service;
+import com.Darshan.interview_service.service.CodeRunnerService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.Authentication;
@@ -38,7 +38,7 @@ public class SubmissionController {
 
     @Autowired private ProblemRepository problemRepository;
     @Autowired private SubmissionRepository submissionRepository;
-    @Autowired private Judge0Service judge0Service;
+    @Autowired private CodeRunnerService codeRunnerService;
     @Autowired private TestCaseRepository testCaseRepository;
 
     @ExceptionHandler(org.springframework.web.client.RestClientException.class)
@@ -54,7 +54,7 @@ public class SubmissionController {
 
         String program = request.code() + "\n\n" + HASH_MAP_DRIVER;
         List<LessonResult> checks = HASH_MAP_CASES.stream().map(test -> {
-            JsonNode result = judge0Service.submitAndWait(program, "python", test.input());
+            JsonNode result = codeRunnerService.submitAndWait(program, "python", test.input());
             String status = result.path("status").path("description").asText();
             if (!"Accepted".equals(status)) {
                 String error = firstNonBlank(decodeField(result, "compile_output"),
@@ -123,7 +123,7 @@ public class SubmissionController {
             if (System.nanoTime() - deadline >= 0) return judgeUnavailable();
             TestCase tc = testCases.get(i);
 
-            JsonNode result = judge0Service.submitAndWait(codeToRun, req.getLanguage(), tc.getInput());
+            JsonNode result = codeRunnerService.submitAndWait(codeToRun, req.getLanguage(), tc.getInput());
             String statusDescription = result.get("status").get("description").asText();
             String actualOutput = decodeField(result, "stdout");
 

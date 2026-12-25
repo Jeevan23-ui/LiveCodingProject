@@ -69,7 +69,7 @@ function ModerationCase({ testCase, busy, onDecision }) {
     );
 }
 
-function ModerationQueue() {
+function ModerationQueue({ active }) {
     const [queue, setQueue] = useState({ status: "loading", pending: [] });
     const [attempt, setAttempt] = useState(0);
     const [query, setQuery] = useState("");
@@ -78,14 +78,18 @@ function ModerationQueue() {
     const queueTitle = useRef(null);
 
     useEffect(() => {
+        if (!active) return;
         const controller = new AbortController();
+        setQueue({ status: "loading", pending: [] });
         interviewApi.get("/admin/testcases/pending", { signal: controller.signal })
-            .then(({ data }) => setQueue({ status: "ready", pending: data }))
+            .then(({ data }) => {
+                if (!controller.signal.aborted) setQueue({ status: "ready", pending: data });
+            })
             .catch(() => {
                 if (!controller.signal.aborted) setQueue({ status: "error", pending: [] });
             });
         return () => controller.abort();
-    }, [attempt]);
+    }, [active, attempt]);
 
     async function decide(testCase, decision) {
         if (busy) return;
@@ -111,16 +115,18 @@ function ModerationQueue() {
                     <h2 id="admin-queue-title" tabIndex={-1} ref={queueTitle}>Pending test cases</h2>
                     <p>Approved cases are included in grading.</p>
                 </div>
-                {queue.status === "ready" && <span className="admin-queue-count">{queue.pending.length} pending</span>}
+                <div className="phase-actions">
+                    {queue.status === "ready" && <span className="admin-queue-count">{queue.pending.length} pending</span>}
+                    <button type="button" className="btn" disabled={queue.status === "loading" || busy}
+                        onClick={() => setAttempt(previous => previous + 1)}>
+                        {queue.status === "error" ? "Try again" : "Refresh queue"}
+                    </button>
+                </div>
             </header>
             {queue.status === "loading" && <p className="phase-empty" role="status">Loading the review queue…</p>}
             {queue.status === "error" && (
                 <div className="phase-empty">
                     <p role="alert">Could not load the review queue.</p>
-                    <button type="button" className="btn" onClick={() => {
-                        setQueue({ status: "loading", pending: [] });
-                        setAttempt(previous => previous + 1);
-                    }}>Try again</button>
                 </div>
             )}
             {notice && <p className="phase-feedback admin-queue-notice" data-tone="success" role="status">{notice}</p>}
@@ -183,7 +189,7 @@ export default function AdminTestCases() {
                         <button type="button" aria-pressed={view === "moderation"} aria-controls="admin-moderation" onClick={() => setView("moderation")}>Test-case requests</button>
                         <button type="button" aria-pressed={view === "create"} aria-controls="admin-add-problem" onClick={() => setView("create")}>Add problem</button>
                     </div>
-                    <div id="admin-moderation" hidden={view !== "moderation"}><ModerationQueue /></div>
+                    <div id="admin-moderation" hidden={view !== "moderation"}><ModerationQueue active={view === "moderation"} /></div>
                     <div id="admin-add-problem" hidden={view !== "create"}><ProblemEditor /></div>
                 </>
             )}

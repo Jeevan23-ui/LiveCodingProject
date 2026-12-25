@@ -4,7 +4,7 @@ import com.Darshan.interview_service.controller.SubmissionController;
 import com.Darshan.interview_service.dto.SubmissionRequest;
 import com.Darshan.interview_service.model.*;
 import com.Darshan.interview_service.repository.*;
-import com.Darshan.interview_service.service.Judge0Service;
+import com.Darshan.interview_service.service.CodeRunnerService;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
 import org.mockito.InjectMocks;
@@ -26,7 +26,7 @@ class SubmissionGradingTests {
     @Mock ProblemRepository problems;
     @Mock SubmissionRepository submissions;
     @Mock TestCaseRepository cases;
-    @Mock Judge0Service judge;
+    @Mock CodeRunnerService judge;
     @Mock Authentication student;
     @InjectMocks SubmissionController controller;
 
